@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Page</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px}
+button{padding:8px 14px;border:0;border-radius:6px;cursor:pointer;font-size:16px}
+input{padding:8px;font-size:16px}
+body[data-page="home"],body[data-page="home"] button,body[data-page="home"] input{font-family:'Comic Sans MS','Comic Sans',cursive;}
+body[data-page="about"]{background:#ff7a59;}
+body[data-page="about"],body[data-page="about"] button,body[data-page="about"] input{font-family:'Comic Sans MS','Comic Sans',cursive;}
+</style>
+</head>
+<body>
+  <section id="pg-home" data-page="home" hidden>
+    <p id="out">A Message for....</p>
+    <h1>You...</h1>
+    <button id="btn">Click me</button>
+  </section>
+  <section id="pg-about" data-page="about" hidden>
+    <a href="https://youareanidiot.cc/safe/">We are sorry :(</a>
+    <h1>Fuck you scum</h1>
+    <p id="out">The End</p>
+    <button id="btns">Sue US!</button>
+  </section>
+<script>
+let counter=0,mouseX=0,mouseY=0;const keys={};
+addEventListener('mousemove',e=>{mouseX=e.clientX;mouseY=e.clientY});
+addEventListener('touchmove',e=>{const t=e.touches[0];mouseX=t.clientX;mouseY=t.clientY});
+addEventListener('keydown',e=>keys[e.key]=1);addEventListener('keyup',e=>delete keys[e.key]);
+const pages={};let cur=null;
+function onPage(id,fn){(pages[id]=pages[id]||[]).push(fn)}
+function show(){const ss=[...document.querySelectorAll('section[data-page]')],ids=ss.map(s=>s.dataset.page),w=cur||location.hash.slice(1),id=ids.includes(w)?w:ids[0];ss.forEach(s=>s.hidden=s.dataset.page!==id);document.body.dataset.page=id;(pages[id]||[]).forEach(g=>g());scrollTo(0,0)}
+function go(id){cur=id;try{history.replaceState(null,'','#'+id)}catch(e){}show()}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(a){e.preventDefault();go(a.dataset.go)}});
+addEventListener('hashchange',()=>{cur=null;show()});
+onPage("home",()=>{document.title="home"});
+document.getElementById("btn").addEventListener('click',()=>{
+  go("about");
+});
+onPage("about",()=>{document.title="about"});
+show();
+</script>
+</body>
+</html>
